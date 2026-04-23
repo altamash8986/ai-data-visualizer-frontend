@@ -147,7 +147,7 @@ input[type="checkbox"] {
 .tab-heading { border-bottom: 1px solid #eee; padding-bottom: 10px; }
 .overflow-auto { overflow-x: auto; }
 #health-content { color: #4b5563; }
-#preview-content, #stats-content { color: #9ca3af; }
+#preview-content, #stats-content { color: #000000; }
 
 /* Modeling Tab */
 .card-white { margin-bottom: 20px; background: white; }
