@@ -1,0 +1,164 @@
+/* --- Original Base CSS --- */
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f3f4f6; 
+    color: #1f2937;
+    padding: 20px;
+}
+
+.main_container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 30px;
+    background-color: #ffffff;
+    border: 1px solid #d1d5db; 
+    border-radius: 12px;       
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.main_header h1 { font-size: 24px; margin-bottom: 5px; margin-top: 0; }
+.main_header p { color: #6b7280; font-size: 14px; margin-top: 0; margin-bottom: 30px; }
+
+.main_body { display: flex; gap: 30px; align-items: flex-start; }
+.main_sidebar { width: 320px; flex-shrink: 0; }
+
+.upload-card {
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 20px;
+    background-color: #f9fafb;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+.main-tab-container {
+    flex-grow: 1;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    min-height: 600px;
+    background-color: #ffffff;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    overflow: hidden; 
+}
+
+.main-tabs {
+    display: flex;
+    border-bottom: 1px solid #e5e7eb;
+    background-color: #fafafa;
+    overflow-x: auto;
+    white-space: nowrap;
+}
+.main-tab-btn {
+    background: none; border: none; padding: 15px 20px;
+    font-size: 14px; font-weight: 500; color: #6b7280;
+    cursor: pointer; border-bottom: 3px solid transparent;
+    transition: all 0.2s ease;
+}
+.main-tab-btn:hover { color: #111827; }
+.main-tab-btn.active { color: #ff7c00; border-bottom: 3px solid #ff7c00; }
+.main-tab-content { padding: 30px; position: relative; }
+
+.main-button-primary {
+    background-color: #ff7c00; color: white; border: none;
+    padding: 12px; border-radius: 6px; font-weight: bold;
+    cursor: pointer; width: 100%; transition: background-color 0.2s;
+}
+.main-button-primary:hover { background-color: #e66f00; }
+
+.tab-active { display: block; }
+.tab-hidden {
+    position: absolute !important; top: -9999px !important; left: -9999px !important;
+    visibility: hidden !important; height: 0;
+}
+
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { padding: 10px; text-align: left; border-bottom: 1px solid #eee; }
+th { background-color: #f9fafb; font-weight: 600; border-bottom: 2px solid #ddd; }
+
+/* Checkbox Pills for Modeling Tab */
+.feature-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    background-color: #ffffff;
+    font-size: 14px;
+    cursor: pointer;
+    transition: border-color 0.2s;
+}
+.feature-pill:hover { border-color: #ff7c00; }
+input[type="checkbox"] {
+    accent-color: #ff7c00;
+    width: 16px; height: 16px; cursor: pointer;
+}
+
+/* --- Newly Extracted CSS from Inline Styles --- */
+
+/* Sidebar / Upload */
+.mb-15 { margin-bottom: 15px; }
+.mb-10 { margin-bottom: 10px; }
+.card-title { margin-top: 0; font-size: 14px; color: #4b5563; }
+#uploadStatus { margin-top: 10px; font-weight: bold; font-size: 14px; margin-bottom: 0; }
+#fileInfo { display: none; margin-top: 10px; padding-top: 10px; border-top: 1px solid #e5e7eb; }
+.success-text { color: #22c55e; font-weight: bold; margin: 0 0 5px 0; }
+#activeFileName { font-size: 12px; word-break: break-all; margin: 0; color: #4b5563; }
+#sidebar-controls { display: none; }
+.controls-title { margin-top: 0; font-size: 16px; }
+.control-label { font-size: 12px; font-weight: bold; color: #4b5563; }
+
+.control-select { 
+    width: 100%; margin-top: 5px; margin-bottom: 15px; 
+    padding: 8px; border: 1px solid #ccc; border-radius: 4px; 
+}
+#outlier-method { margin-bottom: 10px; }
+
+.main-button-secondary {
+    width: 100%; padding: 12px; border-radius: 6px; border: none; 
+    font-weight: bold; cursor: pointer; background-color: #e5e7eb; color: #111827;
+}
+
+/* Visualization Tab */
+.viz-controls-box {
+    padding: 20px; border: 1px solid #e5e7eb; border-radius: 8px; 
+    margin-bottom: 20px; background-color: #fafafa;
+}
+.viz-label-bold { font-size: 14px; color: #6b7280; display: block; margin-bottom: 10px; font-weight: bold; }
+.viz-label { font-size: 14px; color: #6b7280; display: block; margin-bottom: 5px; }
+.chart-type-group { display: flex; gap: 15px; margin-bottom: 20px; flex-wrap: wrap; font-size: 14px; }
+.axis-select { width: 100%; padding: 8px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 4px; }
+#color-axis { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; }
+
+#viz-warnings { 
+    display: none; background-color: #fff3cd; color: #856404; padding: 15px; 
+    border: 1px solid #ffeeba; border-radius: 8px; margin-bottom: 20px; font-size: 14px; 
+}
+.viz-display-box { 
+    border: 1px solid #e5e7eb; border-radius: 8px; padding: 10px; 
+    background: white; min-height: 500px; 
+}
+#viz-placeholder { text-align: center; color: #9ca3af; margin: 200px 0; }
+#plotly-chart { width: 100%; height: 500px; }
+
+/* Other Tabs */
+.tab-heading { border-bottom: 1px solid #eee; padding-bottom: 10px; }
+.overflow-auto { overflow-x: auto; }
+#health-content { color: #4b5563; }
+#preview-content, #stats-content { color: #9ca3af; }
+
+/* Modeling Tab */
+.card-white { margin-bottom: 20px; background: white; }
+.model-label { color: #6b7280; font-size: 14px; }
+#target-var, #model-select { 
+    width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ccc; border-radius: 4px; 
+}
+#task-type-text { margin-top: 15px; font-weight: bold; color: #1f2937; margin-bottom: 0; }
+.fw-normal { font-weight: normal; }
+
+.feature-select-container { margin-top: 25px; margin-bottom: 15px; }
+.feature-select-label { 
+    font-weight: bold; display: inline-flex; align-items: center; 
+    gap: 8px; cursor: pointer; color: #1f2937; 
+}
+#train-btn { font-size: 16px; padding: 15px; }

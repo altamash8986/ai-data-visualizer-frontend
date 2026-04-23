@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Talent Dashboard</title>
+
+    <link rel="stylesheet" href="/static/index.css">
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+
+<div class="main_container">
+    <header class="main_header">
+        <h1>📊 Advanced Interactive Data Visualizer & ML Tool</h1>
+        <p>Upload a file to get started with visualization and machine learning.</p>
+    </header>
+
+    <div class="main_body">
+        <aside class="main_sidebar">
+            <div class="upload-card mb-15">
+                <h3 class="card-title">📄 Upload your Data File</h3>
+
+                <input type="file" id="fileInput" accept=".csv, .xlsx, .xls" onchange="uploadFile()">
+
+                <p id="uploadStatus"></p>
+
+                <div id="fileInfo">
+                    <p class="success-text">✅ File Active</p>
+                    <p id="activeFileName"></p>
+                </div>
+            </div>
+
+            <div id="sidebar-controls">
+                <div class="upload-card mb-15">
+                    <h3 class="controls-title">⚙️ Pre-processing Controls</h3>
+                    <label class="control-label">Handle Duplicates</label>
+                    <select id="dup-method" class="control-select">
+                        <option value="None">None</option>
+                        <option value="Remove Duplicates">Remove Duplicates</option>
+                    </select>
+
+                    <label class="control-label">Handle Missing Values</label>
+                    <select id="missing-method" class="control-select">
+                        <option value="None">None</option>
+                        <option value="Remove Rows">Remove Rows</option>
+                        <option value="Fill Mean">Fill with Mean</option>
+                    </select>
+
+                    <label class="control-label">Handle Outliers</label>
+                    <select id="outlier-method" class="control-select">
+                        <option value="None">None</option>
+                        <option value="Remove">Remove Outliers</option>
+                        <option value="Cap">Cap Outliers</option>
+                    </select>
+                </div>
+                <button class="main_button-primary mb-10" onclick="generateVisualization()">Generate Visualization</button>
+                <button class="main-button-secondary" onclick="resetApp()">Reset App</button>
+            </div>
+        </aside>
+
+        <main class="main-tab-container">
+            <div class="main-tabs">
+                <button class="main-tab-btn active" onclick="switchTab('visualization', this)">Visualization</button>
+                <button class="main-tab-btn" onclick="switchTab('health', this)">Dataset Health Report</button>
+                <button class="main-tab-btn" onclick="switchTab('preview', this)">Data Preview</button>
+                <button class="main-tab-btn" onclick="switchTab('statistics', this)">Descriptive Statistics</button>
+                <button class="main-tab-btn" onclick="switchTab('modeling', this)">🤖 Modeling</button>
+            </div>
+
+            <div class="main-tab-content">
+                
+                <div id="visualization" class="tab-content tab-active">
+                    <div class="viz-controls-box">
+                        <label class="viz-label-bold">Chart Type</label>
+                        <div class="chart-type-group">
+                            <label><input type="radio" name="chartType" value="scatter" checked> scatter</label>
+                            <label><input type="radio" name="chartType" value="bar"> bar</label>
+                            <label><input type="radio" name="chartType" value="line"> line</label>
+                            <label><input type="radio" name="chartType" value="histogram"> histogram</label>
+                            <label><input type="radio" name="chartType" value="box"> box</label>
+                            <label><input type="radio" name="chartType" value="correlation_heatmap"> correlation_heatmap</label>
+                        </div>
+                        <label class="viz-label">X-Axis</label>
+                        <select id="x-axis" class="axis-select"></select>
+                        <label class="viz-label">Y-Axis</label>
+                        <select id="y-axis" class="axis-select"></select>
+                        <label class="viz-label">Color by (optional)</label>
+                        <select id="color-axis"></select>
+                    </div>
+                    <div id="viz-warnings"></div>
+                    <div class="viz-display-box">
+                        <p id="viz-placeholder">Chart will appear here</p>
+                        <div id="plotly-chart"></div>
+                    </div>
+                </div>
+
+                <div id="health" class="tab-content tab-hidden">
+                    <h2 class="tab-heading">Dataset Health Report</h2>
+                    <div id="health-content">Upload a dataset to see the health report.</div>
+                </div>
+
+                <div id="preview" class="tab-content tab-hidden overflow-auto">
+                    <h2 class="tab-heading">First 5 Rows</h2>
+                    <div id="preview-content">Upload a dataset to preview data.</div>
+                </div>
+
+                <div id="statistics" class="tab-content tab-hidden overflow-auto">
+                    <h2 class="tab-heading">Statistical Summary</h2>
+                    <div id="stats-content">Upload a dataset to see statistics.</div>
+                </div>
+
+                <div id="modeling" class="tab-content tab-hidden">
+                    
+                    <div class="upload-card card-white">
+                        <label class="model-label">1. Select Target Variable (to predict)</label>
+                        <select id="target-var" onchange="autoUncheckTarget()"></select>
+                        <p id="task-type-text">Task Type: <span class="fw-normal">Classification</span></p>
+                    </div>
+
+                    <div class="upload-card card-white">
+                        <label class="model-label">2. Select a Model</label>
+                        <select id="model-select" onchange="updateTaskType()">
+                            <optgroup label="Classification">
+                                <option value="Decision Tree Classifier">Decision Tree Classifier</option>
+                                <option value="Logistic Regression">Logistic Regression</option>
+                                <option value="K-Nearest Neighbors">K-Nearest Neighbors</option>
+                                <option value="Support Vector Machine">Support Vector Machine</option>
+                                <option value="Random Forest Classifier">Random Forest Classifier</option>
+                                <option value="XGBoost Classifier">XGBoost Classifier</option>
+                            </optgroup>
+                            <optgroup label="Regression">
+                                <option value="Linear Regression">Linear Regression</option>
+                                <option value="Ridge">Ridge</option>
+                                <option value="Lasso">Lasso</option>
+                                <option value="ElasticNet">ElasticNet</option>
+                                <option value="Decision Tree Regressor">Decision Tree Regressor</option>
+                                <option value="XGBoost Regressor">XGBoost Regressor</option>
+                            </optgroup>
+                        </select>
+
+                        <div class="feature-select-container">
+                            <label class="feature-select-label">
+                                <input type="checkbox" id="select-all-features" checked onchange="toggleAllFeatures()"> 
+                                Select/Deselect All Features
+                            </label>
+                        </div>
+
+                        <label class="model-label">3. Select Feature Variables</label>
+                        
+                        <div id="feature-checkboxes" >
+                            </div>
+                    </div>
+
+                    <button class="main-button-primary" id="train-btn" onclick="trainModel()">Train Model</button>
+
+                    <div id="modeling-results-container" >
+                        <div id="modeling-results"></div>
+                    </div>
+
+                </div>
+
+            </div>
+        </main>
+    </div>
+</div>
+
+<script src="/static/index.js"></script>
+</body>
+</html>
