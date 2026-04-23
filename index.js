@@ -37,7 +37,7 @@ async function uploadFile() {
     formData.append("file", fileInput.files[0]);
 
     try {
-        const response = await fetch("/api/upload", {
+        const response = await fetch("https://altamash007-ai-compare-files-screener.hf.space/api/upload", {
             method: "POST",
             body: formData
         });
@@ -163,7 +163,7 @@ async function trainModel() {
     };
 
     try {
-        const response = await fetch("/api/train", {
+        const response = await fetch("https://altamash007-ai-compare-files-screener.hf.space/api/train", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(requestBody)
@@ -225,7 +225,7 @@ async function generateVisualization() {
     document.getElementById('plotly-chart').innerHTML = '';
 
     try {
-        const response = await fetch("/api/visualize", {
+        const response = await fetch("https://altamash007-ai-compare-files-screener.hf.space/api/visualize", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(requestBody)
