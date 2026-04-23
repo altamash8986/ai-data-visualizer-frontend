@@ -110,15 +110,15 @@ input[type="checkbox"] {
 
 .main-button-secondary {
     width: 100%; padding: 8px; border-radius: 6px; border: none; 
-    font-weight: bold; cursor: pointer; background-color: #dc0707; color: #111827;
+    font-weight: bold; cursor: pointer; background-color: #790d0d; color: #111827;
 }
 
 .main-button-primary {
     width: 100%; padding: 8px; border-radius: 6px; border: none; 
-    font-weight: bold; cursor: pointer; background-color: #0f9605; color: #111827;
+    font-weight: bold; cursor: pointer; background-color: #13710c; color: #111827;
+    margin-bottom: 10px;
 }
 
-.main-button-primary:hover { background-color: #03ff07; }
 
 
 /* Visualization Tab */
