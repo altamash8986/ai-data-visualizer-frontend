@@ -58,12 +58,6 @@ body {
 .main-tab-btn.active { color: #ff7c00; border-bottom: 3px solid #ff7c00; }
 .main-tab-content { padding: 30px; position: relative; }
 
-.main-button-primary {
-    background-color: #ff7c00; color: white; border: none;
-    padding: 12px; border-radius: 6px; font-weight: bold;
-    cursor: pointer; width: 100%; transition: background-color 0.2s;
-}
-.main-button-primary:hover { background-color: #e66f00; }
 
 .tab-active { display: block; }
 .tab-hidden {
@@ -123,6 +117,9 @@ input[type="checkbox"] {
     width: 100%; padding: 8px; border-radius: 6px; border: none; 
     font-weight: bold; cursor: pointer; background-color: #0f9605; color: #111827;
 }
+
+.main-button-primary:hover { background-color: #03ff07; }
+
 
 /* Visualization Tab */
 .viz-controls-box {
