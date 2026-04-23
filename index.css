@@ -115,8 +115,13 @@ input[type="checkbox"] {
 #outlier-method { margin-bottom: 10px; }
 
 .main-button-secondary {
-    width: 100%; padding: 12px; border-radius: 6px; border: none; 
-    font-weight: bold; cursor: pointer; background-color: #e5e7eb; color: #111827;
+    width: 100%; padding: 8px; border-radius: 6px; border: none; 
+    font-weight: bold; cursor: pointer; background-color: #dc0707; color: #111827;
+}
+
+.main-button-primary {
+    width: 100%; padding: 8px; border-radius: 6px; border: none; 
+    font-weight: bold; cursor: pointer; background-color: #0f9605; color: #111827;
 }
 
 /* Visualization Tab */
