@@ -109,13 +109,13 @@ input[type="checkbox"] {
 #outlier-method { margin-bottom: 10px; }
 
 .main-button-secondary {
-    width: 100%; padding: 8px; border-radius: 6px; border: none; 
-    font-weight: bold; cursor: pointer; background-color: #790d0d; color: #111827;
+    width: 100%; padding: 6px; border-radius: 6px; border: none; 
+    font-weight: bold; cursor: pointer; background-color: #cd0d0d; color: #ffffff;
 }
 
 .main-button-primary {
-    width: 100%; padding: 8px; border-radius: 6px; border: none; 
-    font-weight: bold; cursor: pointer; background-color: #13710c; color: #111827;
+    width: 100%; padding: 6px; border-radius: 6px; border: none; 
+    font-weight: bold; cursor: pointer; background-color: #0750ce; color: #ffffff;
     margin-bottom: 10px;
 }
 
