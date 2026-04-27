@@ -58,7 +58,6 @@ body {
 .main-tab-btn.active { color: #ff7c00; border-bottom: 3px solid #ff7c00; }
 .main-tab-content { padding: 30px; position: relative; }
 
-
 .tab-active { display: block; }
 .tab-hidden {
     position: absolute !important; top: -9999px !important; left: -9999px !important;
@@ -119,8 +118,6 @@ input[type="checkbox"] {
     margin-bottom: 10px;
 }
 
-
-
 /* Visualization Tab */
 .viz-controls-box {
     padding: 20px; border: 1px solid #e5e7eb; border-radius: 8px; 
@@ -141,7 +138,21 @@ input[type="checkbox"] {
     background: white; min-height: 500px; 
 }
 #viz-placeholder { text-align: center; color: #9ca3af; margin: 200px 0; }
-#plotly-chart { width: 100%; height: 500px; }
+
+/* --- UPDATED FOR SEABORN IMAGES --- */
+#plotly-chart { 
+    width: 100%; 
+    display: flex; 
+    justify-content: center; /* Centers the image inside the container */
+}
+
+.generated-chart {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    display: block;
+}
 
 /* Other Tabs */
 .tab-heading { border-bottom: 1px solid #eee; padding-bottom: 10px; }

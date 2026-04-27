@@ -192,6 +192,9 @@ async function trainModel() {
 // ==========================================
 // 6. GENERATE PLOTLY CHART
 // ==========================================
+// ==========================================
+// 6. GENERATE SEABORN/MATPLOTLIB CHART
+// ==========================================
 async function generateVisualization() {
     if (!backendData) return alert("Please upload a file first!");
 
@@ -233,15 +236,15 @@ async function generateVisualization() {
 
         if (!response.ok) {
             const err = await response.json();
-            const err_message = typeof err.detail==='object'? JSON.stringify(err.detail,null,2): err.detail;
+            const err_message = typeof err.detail === 'object' ? JSON.stringify(err.detail, null, 2) : err.detail;
             throw new Error(err_message || "Visualization failed");
         }
 
         const data = await response.json();
-        const chartJson = JSON.parse(data.chart_data);
         
+        // --- NEW SEABORN IMAGE INJECTION (With inline CSS) ---
         placeholder.style.display = 'none';
-        Plotly.newPlot('plotly-chart', chartJson.data, chartJson.layout, {responsive: true});
+        document.getElementById('plotly-chart').innerHTML = `<img src="data:image/png;base64,${data.chart_data}" alt="Generated Chart" style="max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">`;
 
         if (data.warnings && data.warnings.length > 0) {
             warningBox.style.display = 'block';
