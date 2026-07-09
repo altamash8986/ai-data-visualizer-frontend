@@ -87,7 +87,6 @@ input[type="checkbox"] {
     width: 16px; height: 16px; cursor: pointer;
 }
 
-/* --- Newly Extracted CSS from Inline Styles --- */
 
 /* Sidebar / Upload */
 .mb-15 { margin-bottom: 15px; }
@@ -139,11 +138,11 @@ input[type="checkbox"] {
 }
 #viz-placeholder { text-align: center; color: #9ca3af; margin: 200px 0; }
 
-/* --- UPDATED FOR SEABORN IMAGES --- */
+
 #plotly-chart { 
     width: 100%; 
     display: flex; 
-    justify-content: center; /* Centers the image inside the container */
+    justify-content: center; 
 }
 
 .generated-chart {
