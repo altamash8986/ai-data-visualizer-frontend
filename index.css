@@ -20,8 +20,8 @@ body {
 .main_header h1 { font-size: 24px; margin-bottom: 5px; margin-top: 0; }
 .main_header p { color: #6b7280; font-size: 14px; margin-top: 0; margin-bottom: 30px; }
 
-.main_body { display: flex; gap: 30px; align-items: flex-start; }
-.main_sidebar { width: 320px; flex-shrink: 0; }
+.main_body { display: flex; gap:30px;  align-items: flex-start; }
+.main_sidebar { width: 320px;  flex-shrink: 0; }
 
 .upload-card {
     border: 1px solid #e5e7eb;
@@ -91,7 +91,8 @@ input[type="checkbox"] {
 /* Sidebar / Upload */
 .mb-15 { margin-bottom: 15px; }
 .mb-10 { margin-bottom: 10px; }
-.card-title { margin-top: 0; font-size: 14px; color: #4b5563; }
+.card-title { margin-top: 10; font-size: 14px; color: #4b5563; }
+
 #uploadStatus { margin-top: 10px; font-weight: bold; font-size: 14px; margin-bottom: 0; }
 #fileInfo { display: none; margin-top: 10px; padding-top: 10px; border-top: 1px solid #e5e7eb; }
 .success-text { color: #22c55e; font-weight: bold; margin: 0 0 5px 0; }
@@ -99,6 +100,8 @@ input[type="checkbox"] {
 #sidebar-controls { display: none; }
 .controls-title { margin-top: 0; font-size: 16px; }
 .control-label { font-size: 12px; font-weight: bold; color: #4b5563; }
+#file_warning{ color: red ;  }
+
 
 .control-select { 
     width: 100%; margin-top: 5px; margin-bottom: 15px; 
