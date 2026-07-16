@@ -55,7 +55,7 @@ async function uploadFile() {
         populateDashboard();
 
     } catch (error) {
-        statusText.innerText = "❌ Connection failed. Is FastAPI running?";
+        statusText.innerText = "❌ Connection failed. Only CSV and Excel file allowed";
         statusText.style.color = "red";
         console.error(error);
     }
