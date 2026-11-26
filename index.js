@@ -1,11 +1,7 @@
-// ==========================================
-// 1. GLOBAL STATE
-// ==========================================
+
 let backendData = null;
 
-// ==========================================
-// 2. TAB SWITCHING LOGIC
-// ==========================================
+// tabs
 function switchTab(tabId, clickedButton) {
     const contents = document.querySelectorAll('.tab-content');
     contents.forEach(content => {
@@ -21,9 +17,7 @@ function switchTab(tabId, clickedButton) {
     clickedButton.classList.add('active');
 }
 
-// ==========================================
-// 3. FILE UPLOAD LOGIC
-// ==========================================
+// file upload 
 async function uploadFile() {
     const fileInput = document.getElementById('fileInput');
     const statusText = document.getElementById('uploadStatus');
@@ -61,9 +55,7 @@ async function uploadFile() {
     }
 }
 
-// ==========================================
-// 4. POPULATE UI LOGIC
-// ==========================================
+
 function populateDashboard() {
     document.getElementById('health-content').innerHTML = marked.parse(backendData.health_report);
     document.getElementById('preview-content').innerHTML = buildHTMLTable(backendData.preview);
@@ -86,8 +78,8 @@ function populateDropdowns() {
     ySelect.innerHTML = '<option value="">-- Select --</option>';
     colorSelect.innerHTML = '<option value="">None</option>';
     targetSelect.innerHTML = '<option value="">-- Select Target --</option>';
-    featureContainer.innerHTML = ''; // Clear checkboxes
-    
+    featureContainer.innerHTML = ''; 
+
     backendData.columns.forEach(col => {
         // Visualization Dropdowns
         xSelect.innerHTML += `<option value="${col}">${col}</option>`;
@@ -109,36 +101,33 @@ function populateDropdowns() {
 }
 
 
-// ==========================================
-// 5. MODELING TAB LOGIC
-// ==========================================
-// Check/Uncheck all features
+
+// machine learning
 function toggleAllFeatures() {
     const isChecked = document.getElementById('select-all-features').checked;
     const checkboxes = document.querySelectorAll('.feature-cb');
     checkboxes.forEach(cb => cb.checked = isChecked);
 }
 
-// Automatically uncheck the target variable from features list so we don't cheat the ML model!
 function autoUncheckTarget() {
     const target = document.getElementById('target-var').value;
     document.querySelectorAll('.feature-cb').forEach(cb => {
-        // Turn off checkbox if it matches the target, otherwise check it
+
         if(cb.value === target) cb.checked = false;
         else cb.checked = true;
     });
-    // Ensure "Select All" reflects reality
+
     document.getElementById('select-all-features').checked = false;
 }
 
-// Update the text from Classification to Regression based on dropdown
+
 function updateTaskType() {
     const select = document.getElementById('model-select');
     const groupLabel = select.options[select.selectedIndex].parentNode.label;
     document.getElementById('task-type-text').innerHTML = `Task Type: <span style="font-weight: normal;">${groupLabel}</span>`;
 }
 
-// Submit training request to Python backend
+
 async function trainModel() {
     const target = document.getElementById('target-var').value;
     const model = document.getElementById('model-select').value;
@@ -176,7 +165,7 @@ async function trainModel() {
 
         const data = await response.json();
         
-        // Show the results box and render the markdown
+
         const resultsContainer = document.getElementById('modeling-results-container');
         resultsContainer.style.display = 'block';
         document.getElementById('modeling-results').innerHTML = marked.parse(data.results_markdown);
@@ -189,12 +178,7 @@ async function trainModel() {
 }
 
 
-// ==========================================
-// 6. GENERATE PLOTLY CHART
-// ==========================================
-// ==========================================
-// 6. GENERATE SEABORN/MATPLOTLIB CHART
-// ==========================================
+// visulaization
 async function generateVisualization() {
     if (!backendData) return alert("Please upload a file first!");
 
@@ -242,7 +226,7 @@ async function generateVisualization() {
 
         const data = await response.json();
         
-        // --- NEW SEABORN IMAGE INJECTION (With inline CSS) ---
+        
         placeholder.style.display = 'none';
         document.getElementById('plotly-chart').innerHTML = `<img src="data:image/png;base64,${data.chart_data}" alt="Generated Chart" style="max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">`;
 
@@ -259,9 +243,6 @@ async function generateVisualization() {
 }
 
 
-// ==========================================
-// 7. HELPER: JSON to HTML Table
-// ==========================================
 function buildHTMLTable(jsonArray) {
     if (!jsonArray || jsonArray.length === 0) return "<p>No data available.</p>";
 
@@ -289,10 +270,6 @@ function buildHTMLTable(jsonArray) {
     tableHTML += '</tbody></table>';
     return tableHTML;
 }
-
-// ==========================================
-// 8. RESET APP LOGIC
-// ==========================================
 function resetApp() {
     if (confirm("Are you sure you want to reset the app? All unsaved progress will be lost.")) {
         window.location.reload();
